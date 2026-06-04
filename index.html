@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bank Exam Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* ========================= */
+/* TIMER AREA */
+/* ========================= */
+
+#timer-container{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#f4f6f9;
+    padding-bottom:10px;
+}
+
+#timer{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.timer-buttons{
+    text-align:center;
+}
+
+#pauseBtn,
+#resumeBtn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+#pauseBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#resumeBtn{
+    background:#28a745;
+    color:white;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f0f0f0;
+}
+
+.selected{
+    background:#cfe2ff;
+    border:2px solid #0d6efd;
+}
+
+.mark-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+.marked{
+    background:#ffcc80 !important;
+}
+
+.review-marked{
+    background:#e0e0e0 !important;
+    border:2px solid #9e9e9e;
+}
+
+.clear-btn{
+    margin-top:10px;
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#dc3545;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.result-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review-btn{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.review-question{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.unanswered{
+    color:orange;
+    font-weight:bold;
+}
+
+.correct-answer{
+    background:#d4edda;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.disabled-option{
+    pointer-events:none;
+    opacity:0.6;
+}
+
+.disabled-btn{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bank Exam MCQ Quiz</h1>
+
+<!-- ========================= -->
+<!-- TIMER -->
+<!-- ========================= -->
+
+<div id="timer-container">
+
+    <div id="timer">
+        Time Left: 20:00
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="pauseBtn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTimer()" disabled>
+            Resume
+        </button>
+
+    </div>
+
+</div>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+</div>
+
+<script>
+
+// ===============================
+// QUESTIONS AREA
+// ===============================
+
+const questions = [
+
+
+{q:"Competition Commission of India (CCI) approved Advent International Corporation’s proposal to acquire a stake in Aditya Birla Housing Finance Limited (ABHFL), a wholly-owned subsidiary of Aditya Birla Capital Limited (ABCL). What was the approved stake size?", options:["12.286%","13.286%","14.286%","15.286%"], answer:2},
+
+{q:"Which of the following correctly identifies the company whose acquisition proposal in ABHFL was approved by the Competition Commission of India (CCI)?", options:["Blackstone Inc.","Advent International Corporation","Carlyle Group","Warburg Pincus"], answer:1},
+
+{q:"Match the Following: A. Advent International – ABHFL, B. Federal Bank – Standard Chartered Credit Card Business, C. TVS Group – Jana Small Finance Bank, D. Liberty Mutual – Liberty General Insurance. Choose the correct answer.", options:["A-2, B-3, C-1, D-4","A-3, B-2, C-4, D-1","A-2, B-1, C-3, D-4","A-4, B-3, C-2, D-1"], answer:0},
+
+{q:"Federal Bank announced the acquisition of Standard Chartered Bank India’s credit card portfolio. Approximately how many credit cards are included in the portfolio?", options:["3.5 lakh","4 lakh","4.5 lakh","5 lakh"], answer:2},
+
+{q:"The acquisition of Standard Chartered Bank India's credit card business by Federal Bank is valued at:", options:["₹1,250 crore","₹1,500 crore","₹1,750 crore","₹2,000 crore"], answer:1},
+
+{q:"Which of the following is NOT cited as an expected benefit of Federal Bank’s acquisition of Standard Chartered’s credit card portfolio?", options:["Expansion in metro cities","Strengthening retail lending portfolio","Increasing agricultural advances","Enhancing customer base"], answer:2},
+
+{q:"Assertion (A): Federal Bank will acquire Standard Chartered Bank India's credit card portfolio. Reason (R): The acquisition is intended to expand Federal Bank’s retail lending presence.", options:["Both A and R are true, and R is the correct explanation of A","Both A and R are true, but R is not the correct explanation of A","A is true, but R is false","A is false, but R is true"], answer:0},
+
+{q:"Federal Bank, which announced the acquisition of Standard Chartered's credit card portfolio, is headquartered in:", options:["Kochi, Kerala","Thiruvananthapuram, Kerala","Aluva, Kerala","Kozhikode, Kerala"], answer:2},
+
+{q:"Which among the following banks received RBI approval to acquire up to 9.99% stake each in AU Small Finance Bank (AU SFB) and Federal Bank?", options:["ICICI Bank Ltd.","Kotak Mahindra Bank Ltd. (KMBL)","Axis Bank Ltd.","IndusInd Bank Ltd."], answer:1},
+
+{q:"Under the Banking Regulation (BR) Act, 1949, the regulatory ownership cap referred to in the approval granted to KMBL is:", options:["5%","7.5%","10%","15%"], answer:2},
+
+{q:"Arrange the following institutions according to their year of establishment (oldest to newest): 1. Prudential plc 2. Liberty Mutual Insurance 3. Federal Bank 4. Emirates NBD", options:["1 – 2 – 3 – 4","2 – 1 – 3 – 4","1 – 3 – 2 – 4","3 – 1 – 2 – 4"], answer:0},
+
+{q:"Prudential plc announced plans to acquire what percentage stake in Bharti Life Insurance Company Ltd.?", options:["51%","60%","74%","75%"], answer:3},
+
+{q:"The initial investment proposed by Prudential plc for acquiring a majority stake in Bharti Life Insurance Company Ltd. is:", options:["₹2,500 crore","₹3,000 crore","₹3,500 crore","₹4,000 crore"], answer:2},
+
+{q:"Which asset management company is associated with the Prudential-Bharti Life Insurance transaction?", options:["Nippon India Asset Management","360 ONE Asset Management","SBI Funds Management","ICICI Prudential AMC"], answer:1},
+
+{q:"Match the Following: A. Prudential plc – 1848, B. Bharti Life Insurance – 2005, C. Liberty Mutual Insurance – 1912, D. Emirates NBD – 2007", options:["A-2, B-3, C-1, D-4","A-3, B-2, C-4, D-1","A-4, B-1, C-2, D-3","A-2, B-4, C-3, D-1"], answer:0},
+
+{q:"The Ministry of Finance (MoF) approved Emirates NBD’s acquisition of a controlling stake in which Indian private sector bank?", options:["South Indian Bank","RBL Bank","Federal Bank","Karnataka Bank"], answer:1},
+
+{q:"Following the open offer structure, Emirates NBD may ultimately increase its holding in RBL Bank up to:", options:["70%","72%","74%","76%"], answer:2},
+
+{q:"The value of the Emirates NBD–RBL Bank transaction approved by the Ministry of Finance is approximately:", options:["USD 2 billion","USD 2.5 billion","USD 3 billion","USD 3.5 billion"], answer:2},
+
+{q:"Which of the following pairs is correctly matched?", options:["Emirates NBD – 1943","RBL Bank – 2007","RBL Bank – 1943","Prudential plc – 1912"], answer:2},
+
+{q:"Assertion (A): Emirates NBD’s approved transaction in RBL Bank includes an open offer. Reason (R): The open offer permits additional acquisition beyond the initial controlling stake.", options:["Both A and R are true and R explains A","Both A and R are true but R does not explain A","A is true but R is false","A is false but R is true"], answer:0},
+
+{q:"TVS Group announced plans to acquire up to what percentage stake in Jana Small Finance Bank (Jana SFB)?", options:["8.9%","9.5%","9.9%","10.5%"], answer:2},
+
+{q:"The initial acquisition proposed by TVS Group in Jana Small Finance Bank is valued at approximately:", options:["₹217.5 crore","₹317.5 crore","₹417.5 crore","₹517.5 crore"], answer:1},
+
+{q:"TVS Motor Company’s direct purchase in Jana Small Finance Bank corresponds to what percentage of paid-up share capital?", options:["3.9%","4.5%","4.9%","5.9%"], answer:2},
+
+{q:"Jana Small Finance Bank was established in:", options:["2004","2005","2006","2007"], answer:2},
+
+{q:"Which among the following organizations was founded in 1911?", options:["Federal Bank","Prudential plc","TVS Group","Liberty Mutual Insurance"], answer:2},
+
+{q:"Liberty Mutual Insurance Company increased its stake in Liberty General Insurance from:", options:["50.40% to 74%","52.40% to 74%","55.40% to 74%","60.40% to 74%"], answer:2},
+
+{q:"After the stake increase, Liberty Mutual Group holds what percentage in Liberty General Insurance?", options:["70%","72%","74%","76%"], answer:2},
+
+{q:"Which entity continues to hold the remaining 26% stake in Liberty General Insurance?", options:["Bajaj Holdings","Enam Securities","JM Financial","Motilal Oswal Financial Services"], answer:1},
+
+{q:"Match the Following: A. Federal Bank – Aluva, B. Standard Chartered Bank – London, C. Prudential plc – London, D. Emirates NBD – Dubai", options:["A-2, B-1, C-3, D-4","A-1, B-2, C-4, D-3","A-2, B-4, C-3, D-1","A-3, B-1, C-2, D-4"], answer:0},
+
+{q:"Which among the following institutions is the oldest?", options:["Federal Bank","Prudential plc","Liberty Mutual Insurance","Standard Chartered Bank"], answer:3},
+
+{q:"Consider the following statements: 1. ABHFL is a wholly-owned subsidiary of Aditya Birla Capital Ltd. 2. Advent International Corporation received CCI approval for acquisition in ABHFL. 3. The approved acquisition stake is 24.286%. Which of the statements given above is/are correct?", options:["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"], answer:0},
+
+{q:"Which regulatory authority approved Advent International Corporation’s acquisition proposal in ABHFL?", options:["Reserve Bank of India","Securities and Exchange Board of India","Competition Commission of India","Ministry of Finance"], answer:2},
+
+{q:"Which of the following combinations is correctly matched?", options:["Liberty General Insurance – 2005","Bharti Life Insurance – 2013","Liberty Mutual Insurance – 1912","Emirates NBD – 1943"], answer:2},
+
+{q:"Assertion (A): KMBL received RBI approval to acquire up to 9.99% stake in both AU SFB and Federal Bank. Reason (R): The acquisition exceeds the regulatory ownership cap prescribed under the Banking Regulation Act, 1949.", options:["Both A and R are true","Both A and R are false","A is true but R is false","A is false but R is true"], answer:2},
+
+{q:"Which of the following transactions specifically involved a credit card portfolio acquisition?", options:["Prudential – Bharti Life Insurance","Advent – ABHFL","Federal Bank – Standard Chartered Bank India","Liberty Mutual – Liberty General Insurance"], answer:2},
+
+{q:"Arrange the following entities in ascending order of establishment year: 1. RBL Bank 2. Federal Bank 3. Emirates NBD 4. Jana Small Finance Bank", options:["2 – 1 – 4 – 3","1 – 2 – 3 – 4","2 – 1 – 3 – 4","1 – 2 – 4 – 3"], answer:2},
+
+{q:"Which of the following entities was established most recently?", options:["Bharti Life Insurance","Emirates NBD","Jana Small Finance Bank","Liberty General Insurance"], answer:3},
+
+{q:"In the Emirates NBD–RBL Bank transaction, the approved maximum holding after the open offer mechanism is:", options:["72%","73%","74%","75%"], answer:2},
+
+{q:"Which of the following stake transactions involved a percentage exactly equal to 14.286%?", options:["Liberty Mutual in Liberty General Insurance","Advent International in ABHFL","TVS Group in Jana SFB","Prudential in Bharti Life Insurance"], answer:1},
+
+{q:"Which of the following statements is correct regarding the institutions involved in the given transactions?", options:["Federal Bank was established after Emirates NBD.","Prudential plc was established before Liberty Mutual Insurance.","Jana Small Finance Bank was established before RBL Bank.","Bharti Life Insurance was established before Federal Bank."], answer:1},
+];
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let userAnswers = new Array(questions.length).fill(null);
+
+let markedForReview = new Array(questions.length).fill(false);
+
+let submitted = false;
+
+// ===============================
+// LOAD QUIZ
+// ===============================
+
+function loadQuiz(){
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((question,index)=>{
+
+        const qDiv = document.createElement("div");
+
+        qDiv.classList.add("question");
+
+        qDiv.id = `question_${index}`;
+
+        qDiv.innerHTML = `
+        <h3>Q${index+1}. ${question.q}</h3>
+        `;
+
+        question.options.forEach((option,optIndex)=>{
+
+            const opt = document.createElement("div");
+
+            opt.classList.add("option");
+
+            opt.innerText = option;
+
+            opt.onclick = ()=>selectOption(index,optIndex,opt);
+
+            opt.id = `q${index}_opt${optIndex}`;
+
+            qDiv.appendChild(opt);
+
+        });
+
+        // MARK BUTTON
+
+        const markBtn = document.createElement("button");
+
+        markBtn.innerText = "Mark For Review";
+
+        markBtn.classList.add("mark-btn");
+
+        markBtn.onclick = ()=>toggleMark(index,markBtn);
+
+        qDiv.appendChild(markBtn);
+
+        // CLEAR BUTTON
+
+        const clearBtn = document.createElement("button");
+
+        clearBtn.innerText = "Clear";
+
+        clearBtn.classList.add("clear-btn");
+
+        clearBtn.onclick = ()=>clearAnswer(index);
+
+        qDiv.appendChild(clearBtn);
+
+        quizDiv.appendChild(qDiv);
+
+    });
+
+}
+
+// ===============================
+// SELECT OPTION
+// ===============================
+
+function selectOption(qIndex,optIndex,element){
+
+    if(submitted) return;
+
+    userAnswers[qIndex] = optIndex;
+
+    const options = document.querySelectorAll(`[id^="q${qIndex}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+}
+
+// ===============================
+// MARK FOR REVIEW
+// ===============================
+
+function toggleMark(index,button){
+
+    markedForReview[index] = !markedForReview[index];
+
+    const questionBox = document.getElementById(`question_${index}`);
+
+    if(markedForReview[index]){
+
+        button.classList.add("marked");
+
+        button.innerText = "Marked For Review";
+
+        questionBox.classList.add("review-marked");
+
+    }else{
+
+        button.classList.remove("marked");
+
+        button.innerText = "Mark For Review";
+
+        questionBox.classList.remove("review-marked");
+
+    }
+
+}
+
+// ===============================
+// CLEAR ANSWER
+// ===============================
+
+function clearAnswer(index){
+
+    if(submitted) return;
+
+    userAnswers[index] = null;
+
+    const options = document.querySelectorAll(`[id^="q${index}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+}
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+    submitted = true;
+
+    clearInterval(timer);
+
+    let score = 0;
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        if(userAns === null){
+
+            unansweredCount++;
+
+        }
+        else if(userAns === question.answer){
+
+            score += 1;
+            correctCount++;
+
+        }
+        else{
+
+            score -= 0.25;
+            wrongCount++;
+
+        }
+
+    });
+
+    let attempted = correctCount + wrongCount;
+
+    let accuracy = attempted > 0
+    ? ((correctCount/attempted)*100).toFixed(2)
+    : 0;
+
+    document.body.innerHTML = `
+
+    <div class="container">
+
+        <div class="result-box">
+
+            <h1>Quiz Submitted ✅</h1>
+
+            <h2>Total Score: ${score.toFixed(2)}</h2>
+
+            <h3>Correct Answers: ${correctCount}</h3>
+
+            <h3>Wrong Answers: ${wrongCount}</h3>
+
+            <h3>Unanswered Questions: ${unansweredCount}</h3>
+
+            <h3>Accuracy: ${accuracy}%</h3>
+
+            <button class="review-btn" onclick="reviewAnswers()">
+            Review Answers
+            </button>
+
+            <div id="reviewSection"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+// ===============================
+// REVIEW ANSWERS
+// ===============================
+
+function reviewAnswers(){
+
+    const reviewSection = document.getElementById("reviewSection");
+
+    let html = `<h1 style="margin-top:40px;">Review Section</h1>`;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        let status = "";
+        let marks = "";
+
+        if(userAns === null){
+
+            status = `<span class="unanswered">Unanswered</span>`;
+            marks = `0 Marks`;
+
+        }
+        else if(userAns === question.answer){
+
+            status = `<span class="correct">Correct ✅</span>`;
+            marks = `+1 Mark`;
+
+        }
+        else{
+
+            status = `<span class="wrong">Wrong ❌</span>`;
+            marks = `-0.25 Mark`;
+
+        }
+
+        html += `
+
+        <div class="review-question">
+
+            <h3>Q${index+1}. ${question.q}</h3>
+
+            <p>${status}</p>
+
+            <p><b>Marks:</b> ${marks}</p>
+
+            <p>
+            <b>Your Answer:</b>
+            ${
+                userAns === null
+                ? "Not Attempted"
+                : question.options[userAns]
+            }
+            </p>
+
+            <div class="correct-answer">
+            <b>Correct Answer:</b>
+            ${question.options[question.answer]}
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    reviewSection.innerHTML = html;
+
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+let time = 1200;
+
+let timer;
+
+let isPaused = false;
+
+function startTimer(){
+
+    timer = setInterval(()=>{
+
+        if(!isPaused){
+
+            let minutes = Math.floor(time/60);
+
+            let seconds = time%60;
+
+            document.getElementById("timer").innerText =
+            `Time Left: ${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+            time--;
+
+            if(time < 0){
+
+                clearInterval(timer);
+
+                alert("Time is up! Quiz auto-submitted.");
+
+                submitQuiz();
+
+            }
+
+        }
+
+    },1000);
+
+}
+
+// ===============================
+// PAUSE TIMER
+// ===============================
+
+function pauseTimer(){
+
+    if(submitted) return;
+
+    isPaused = true;
+
+    document.getElementById("pauseBtn").disabled = true;
+
+    document.getElementById("resumeBtn").disabled = false;
+
+    // Disable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.add("disabled-option");
+    });
+
+    // Disable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = true;
+        btn.classList.add("disabled-btn");
+    });
+
+}
+// ===============================
+// RESUME TIMER
+// ===============================
+
+function resumeTimer(){
+
+    if(submitted) return;
+
+    isPaused = false;
+
+    document.getElementById("pauseBtn").disabled = false;
+
+    document.getElementById("resumeBtn").disabled = true;
+
+    // Enable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.remove("disabled-option");
+    });
+
+    // Enable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = false;
+        btn.classList.remove("disabled-btn");
+    });
+
+}
+// ===============================
+
+loadQuiz();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
